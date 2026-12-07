@@ -1,0 +1,78 @@
+/* Little Dolphins — generated from tokens.json */
+:root {
+  /* Colour */
+  --navy: #22378f;
+  --navy-deep: #15245f;
+  --navy-2: #2f4aa8;
+  --cyan: #12c2f2;
+  --cyan-dark: #0a9fd0;
+  --cyan-soft: #e7f8fe;
+  --green: #5ab946;
+  --green-dark: #47a034;
+  --orange: #f6a21a;
+  --bg: #ffffff;
+  --surface: #f4f8fc;
+  --line: #dde6f0;
+  --text: #1d2a4a;
+  --muted: #5b6785;
+  --danger: #d93b3b;
+  --danger-soft: #fdecec;
+  --danger-ink: #8f1f1f;
+  --danger-line: #f3b9b9;
+  --success-soft: #eaf7e6;
+  --warn: #c77700;
+  --demo-soft: #fff7e6;
+  --demo-line: #f6d08a;
+  --demo-ink: #7a4d00;
+  --feature-blue: #1f5fa8;
+  --hero-teal: #0e86b8;
+  --hero-eyebrow: #9fe6fb;
+  --wave-light: #7fdcf7;
+  --wave-mid: #33c6f0;
+  --pool: #bfe9f7;
+  --line-hover: #b9d9ee;
+  --overlay: rgba(0, 0, 0, 0.5);
+
+  /* Type families */
+  --font-arabic: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Montserrat", "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-numeric: "Montserrat", "Tajawal", sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 22px;
+  --space-8: 26px;
+  --space-9: 28px;
+  --space-10: 40px;
+  --space-11: 80px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-field: 10px;
+  --radius-chip: 12px;
+  --radius: 14px;
+  --radius-scene: 22px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow: 0 10px 30px rgba(21, 36, 95, 0.10);
+  --shadow-sm: 0 3px 10px rgba(21, 36, 95, 0.08);
+  --shadow-cta: 0 6px 18px rgba(90, 185, 70, 0.38);
+  --shadow-pop: 0 12px 32px rgba(21, 36, 95, 0.18);
+  --shadow-scene: 0 25px 60px rgba(5, 15, 50, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.12);
+  --shadow-dialog: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --ring-cyan: 0 0 0 3px rgba(18, 194, 242, 0.2);
+
+  /* Layout */
+  --container: 1160px;
+  --container-booking: 880px;
+  --header-height: 66px;
+  --tap-target: 46px;
+}

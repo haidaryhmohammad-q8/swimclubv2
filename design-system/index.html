@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Dolphins — Design System</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-6) var(--space-11); }
+  .ds-section { margin-top: var(--space-10); }
+  .ds-section > h2 { color: var(--navy-deep); font-size: 1.6rem; }
+  .ds-panel { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-7); }
+  .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+  .swatch { border: 1px solid var(--line); border-radius: var(--radius-chip); overflow: hidden; background: var(--bg); font-size: .8rem; }
+  .swatch i { display: block; height: 56px; }
+  .swatch b { display: block; padding: 6px 10px 0; color: var(--navy-deep); }
+  .swatch code { display: block; padding: 0 10px 8px; color: var(--muted); }
+  .stack { display: grid; gap: var(--space-5); }
+  .row { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-7); }
+  .illus { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-5); }
+  .illus figure { margin: 0; background: var(--cyan-soft); border-radius: var(--radius-chip); overflow: hidden; }
+  .illus img { width: 100%; display: block; aspect-ratio: 10/7; object-fit: cover; }
+  .illus figcaption { padding: 8px 12px; font-size: .85rem; color: var(--muted); }
+  .hero-demo { padding: var(--space-9); border-radius: var(--radius); }
+  .hero-demo h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); color: #fff; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner" style="max-width:var(--container);margin:0 auto">
+    <a class="brand" href="#"><img src="assets/Logos/logo.svg" alt="" width="40" height="40"><span data-en="Little Dolphins" data-ar="الدلافين الصغيرة">Little Dolphins</span></a>
+    <nav class="main-nav" aria-label="Main"><a href="#colour" aria-current="page" data-en="Foundations" data-ar="الأساسيات">Foundations</a><a href="#components" data-en="Components" data-ar="المكوّنات">Components</a></nav>
+    <div class="header-actions">
+      <button type="button" class="lang-toggle" id="lang"><span aria-hidden="true">🌐</span> <span id="lang-label" style="font-family:var(--font-arabic)">العربية</span></button>
+      <a href="#" class="btn btn-cta btn-sm" data-en="Book a Session" data-ar="احجز حصة">Book a Session</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ds-section">
+    <div class="on-hero hero-demo">
+      <p class="eyebrow script" data-en="Learn safely… splash happily" data-ar="تعلّم بأمان… والعب بمرح">Learn safely… splash happily</p>
+      <h1 data-en="Fun swimming lessons for kids aged 3 to 12" data-ar="حصص سباحة ممتعة للأطفال من 3 إلى 12 سنة">Fun swimming lessons for kids aged 3 to 12</h1>
+      <ul class="hero-badges" style="margin-bottom:var(--space-6)">
+        <li data-en="👶 Groups of up to 8" data-ar="👶 مجموعات حتى 8 أطفال">👶 Groups of up to 8</li>
+        <li data-en="🏅 Certified coaches" data-ar="🏅 مدرّبون معتمدون">🏅 Certified coaches</li>
+        <li data-en="💧 Warm indoor pool" data-ar="💧 مسبح داخلي دافئ">💧 Warm indoor pool</li>
+      </ul>
+      <div class="row">
+        <a class="btn btn-cta btn-lg" href="#" data-en="Book a Session" data-ar="احجز حصة">Book a Session</a>
+        <a class="btn btn-ghost-light" href="#" data-en="Meet the club" data-ar="تعرّف على النادي">Meet the club</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section" id="colour">
+    <h2>Colour</h2>
+    <div class="ds-panel"><div class="ds-grid" id="swatches"></div></div>
+  </section>
+
+  <section class="ds-section">
+    <h2>Logo &amp; illustrations</h2>
+    <div class="ds-panel stack">
+      <div class="row"><img src="assets/Logos/logo.svg" alt="Little Dolphins logo" width="96" height="96"><img src="assets/Illustrations/wave-kid.svg" alt="Child waving at the poolside" width="96" height="96"></div>
+      <div class="illus">
+        <figure><img src="assets/Illustrations/pool-scene.svg" alt="Children and a coach in an indoor pool"><figcaption>pool-scene.svg</figcaption></figure>
+        <figure><img src="assets/Illustrations/float-coach.svg" alt="Coach helping a child float on their back"><figcaption>float-coach.svg</figcaption></figure>
+        <figure><img src="assets/Illustrations/kickboards.svg" alt="Children kicking with kickboards"><figcaption>kickboards.svg</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section" id="components">
+    <h2>Buttons</h2>
+    <div class="ds-panel row">
+      <a class="btn btn-cta btn-lg" href="#">Book a Session</a>
+      <a class="btn btn-cta" href="#">Book a Session</a>
+      <a class="btn btn-cta btn-sm" href="#">Book a Session</a>
+      <button class="btn btn-primary">Continue</button>
+      <button class="btn btn-outline">Back</button>
+      <button class="btn btn-cta" disabled>Pay</button>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <h2>Marketing</h2>
+    <div class="features">
+      <div class="feature-card f-navy"><span class="feature-icon" aria-hidden="true">🏊</span><h3>Swim skills</h3><p>From the very first float to kicks and strokes.</p></div>
+      <div class="feature-card f-green"><span class="feature-icon" aria-hidden="true">⭐</span><h3>Confidence &amp; fun</h3><p>Water games that build confidence step by step.</p></div>
+      <div class="feature-card f-orange"><span class="feature-icon" aria-hidden="true">🛟</span><h3>Safety first</h3><p>A lifeguard and an in-water coach every session.</p></div>
+    </div>
+    <div class="two" style="margin-top:var(--space-8)">
+      <figure class="about-card">
+        <div class="about-img"><img src="assets/Illustrations/float-coach.svg" alt="Cartoon of a coach helping a child float on their back"></div>
+        <figcaption><h3>A confident first float</h3><p>The coach gently supports your child until they learn to relax and float on their back.</p></figcaption>
+      </figure>
+      <figure class="about-card">
+        <div class="about-img"><img src="assets/Illustrations/kickboards.svg" alt="Cartoon of children kicking with kickboards"></div>
+        <figcaption><h3>Kicking practice with friends</h3><p>Small groups practise with kickboards amid laughter and cheering.</p></figcaption>
+      </figure>
+    </div>
+    <div class="about-band" style="margin-top:var(--space-8)">
+      <div><h3>15% off for every extra sibling</h3><p>The first child pays full price; each additional child in the same booking gets an automatic discount.</p></div>
+      <a href="#" class="btn btn-cta">Book a Session</a>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <h2>Booking flow</h2>
+    <div class="ds-panel stack">
+      <ol class="stepper" aria-label="Booking steps">
+        <li class="done"><span class="dot">1</span><span>Time</span></li>
+        <li class="current" aria-current="step"><span class="dot">2</span><span>Details</span></li>
+        <li><span class="dot">3</span><span>Payment</span></li>
+        <li><span class="dot">4</span><span>Confirmed</span></li>
+      </ol>
+      <div class="date-scroller" id="dates">
+        <button class="date-chip" aria-pressed="false"><span class="dow">Sun</span><span class="day">13</span><span class="mon">Dec</span></button>
+        <button class="date-chip" aria-pressed="true"><span class="dow">Mon</span><span class="day">14</span><span class="mon">Dec</span></button>
+        <button class="date-chip" aria-pressed="false"><span class="dow">Tue</span><span class="day">15</span><span class="mon">Dec</span></button>
+        <button class="date-chip" disabled><span class="dow">Fri</span><span class="day">18</span><span class="mon">Closed</span></button>
+      </div>
+      <div class="slot-grid" id="slots">
+        <button class="slot" aria-pressed="false"><span class="time">16:00 – 17:00</span><span class="seats">6 seats left</span><span class="lvl">Beginner</span></button>
+        <button class="slot" aria-pressed="true"><span class="time">17:00 – 18:00</span><span class="seats">5 seats left</span><span class="lvl">Intermediate</span></button>
+        <button class="slot" aria-pressed="false"><span class="time">18:00 – 19:00</span><span class="seats low">2 seats left</span><span class="lvl">Beginner</span></button>
+        <button class="slot" disabled><span class="time">19:00 – 20:00</span><span class="seats none">Full</span><span class="lvl">Beginner</span></button>
+      </div>
+      <div>
+        <span class="field-label">Number of children</span>
+        <div class="counter" role="group" aria-label="Number of children">
+          <button type="button" aria-label="Fewer" id="dec">−</button><output id="count">2</output><button type="button" aria-label="More" id="inc">+</button>
+        </div>
+        <p class="hint">You can book up to 6 children per booking.</p>
+      </div>
+      <div class="two">
+        <div class="child-card">
+          <h4>Child 1</h4>
+          <div class="form-row">
+            <div class="field"><label for="n1">Child's name</label><input id="n1" value="Sara"></div>
+            <div class="field"><label for="a1">Age</label><select id="a1"><option>6 years</option></select></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="field"><label for="p1">Full name</label><input id="p1" aria-invalid="true" value="A"><div class="err">Enter a valid name (at least 2 letters).</div></div>
+          <div class="field">
+            <label for="ph">Mobile number</label>
+            <div class="phone-group"><button type="button" class="cc-btn" aria-label="Country code"><span class="cc-iso">KW</span><span class="num">+965</span></button><input id="ph" type="tel" placeholder="9XXXXXXX" value="99123456"></div>
+          </div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="price-box">
+          <div class="price-row"><span>First child</span><span class="num">10.000 KWD</span></div>
+          <div class="price-row"><span>Child 2 <span class="disc">15% off</span></span><span><s class="num">10.000</s><span class="num">8.500 KWD</span></span></div>
+          <div class="price-row price-total"><span>Total</span><span class="num">18.500 KWD</span></div>
+        </div>
+        <div class="summary">
+          <dl><dt>Date</dt><dd>Mon 14 Dec</dd></dl>
+          <dl><dt>Time</dt><dd class="num">17:00 – 18:00</dd></dl>
+          <dl><dt>Children</dt><dd>2 children</dd></dl>
+          <dl><dt>Total</dt><dd class="num">18.500 KWD</dd></dl>
+        </div>
+      </div>
+      <div class="demo-banner"><span aria-hidden="true">🧪</span><div><strong>Demo payment mode</strong>No card details will be requested and nothing will be charged.</div></div>
+      <div class="pay-methods">
+        <label class="pay-method"><input type="radio" name="pm" checked><span class="pm-icon" aria-hidden="true">💳</span><span class="pm-text"><span class="pm-name">KNET</span><span class="pm-desc">Kuwaiti debit card</span></span></label>
+        <label class="pay-method"><input type="radio" name="pm"><span class="pm-icon" aria-hidden="true">📱</span><span class="pm-text"><span class="pm-name">Apple Pay</span><span class="pm-desc">Pay from your Apple device</span></span></label>
+      </div>
+      <div class="row"><button class="btn btn-outline">Back</button><button class="btn btn-cta" id="open-dialog">Pay 18.500 KWD</button></div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <h2>Feedback</h2>
+    <div class="ds-panel stack">
+      <div class="alert alert-error" role="alert"><span aria-hidden="true">⚠️</span><div><strong>Payment didn't go through</strong>Nothing was charged. Try again or choose another method.</div></div>
+      <div class="row"><span class="demo-tag">Demo</span><div class="booking-id"><small>Booking number</small><span>LD-4821</span></div><div class="toast" role="status">Booking number copied</div></div>
+      <div class="sd-content" role="dialog" aria-labelledby="dt" aria-describedby="dd">
+        <button class="sd-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <div class="sd-header">
+          <span class="sd-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><h2 class="sd-title" id="dt">Booking confirmed!</h2><p class="sd-desc" id="dd">We've saved two seats for Mon 14 Dec at 17:00.</p></div>
+        </div>
+        <div class="sd-footer"><button class="btn btn-outline">Close</button><button class="btn btn-cta">Done</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Colour swatches straight from tokens.css
+  const names = ["navy","navy-deep","navy-2","cyan","cyan-dark","cyan-soft","green","green-dark","orange","bg","surface","line","text","muted","danger","danger-soft","danger-ink","success-soft","warn","demo-soft","demo-line","demo-ink","feature-blue","hero-teal","hero-eyebrow","wave-light","wave-mid","pool","line-hover"];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById("swatches").innerHTML = names.map(n =>
+    `<div class="swatch"><i style="background:var(--${n})"></i><b>${n}</b><code>${cs.getPropertyValue("--" + n).trim()}</code></div>`).join("");
+
+  // Single-select chips and slots
+  for (const id of ["dates", "slots"]) {
+    const box = document.getElementById(id);
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button:not([disabled])"); if (!b) return;
+      box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    });
+  }
+
+  // Counter 1–6
+  let n = 2; const out = document.getElementById("count");
+  const dec = document.getElementById("dec"), inc = document.getElementById("inc");
+  const sync = () => { out.textContent = n; dec.disabled = n <= 1; inc.disabled = n >= 6; };
+  dec.onclick = () => { n--; sync(); }; inc.onclick = () => { n++; sync(); }; sync();
+
+  // Language toggle: Arabic is RTL, swaps fonts via [lang]
+  const html = document.documentElement;
+  document.getElementById("lang").onclick = () => {
+    const ar = html.lang !== "ar";
+    html.lang = ar ? "ar" : "en"; html.dir = ar ? "rtl" : "ltr";
+    document.getElementById("lang-label").textContent = ar ? "English" : "العربية";
+    document.querySelectorAll("[data-en]").forEach(el => el.textContent = ar ? el.dataset.ar : el.dataset.en);
+  };
+</script>
+</body>
+</html>

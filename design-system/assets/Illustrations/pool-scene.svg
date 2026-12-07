@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f5fc"></stop><stop offset="1" stop-color="#cdeffa"></stop></linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f4ff"></stop><stop offset="1" stop-color="#a9e2f7"></stop></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47cdf3"></stop><stop offset="1" stop-color="#1596d2"></stop></linearGradient>
+    <radialGradient id="skinA" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe4cc"></stop><stop offset="1" stop-color="#f6c29a"></stop></radialGradient>
+    <radialGradient id="skinB" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e0a77c"></stop><stop offset="1" stop-color="#b97d55"></stop></radialGradient>
+    <g id="eyes">
+      <ellipse cx="-9" cy="0" rx="4.5" ry="5.5" fill="#1d2a4a"></ellipse><ellipse cx="9" cy="0" rx="4.5" ry="5.5" fill="#1d2a4a"></ellipse>
+      <circle cx="-7.5" cy="-2" r="1.6" fill="#fff"></circle><circle cx="10.5" cy="-2" r="1.6" fill="#fff"></circle>
+    </g>
+    <g id="goggles">
+      <rect x="-26" y="-14" width="52" height="5" rx="2.5" fill="#ffd23f"></rect>
+      <circle cx="-10" cy="-12" r="8" fill="#0f2a5c" fill-opacity=".55" stroke="#ffd23f" stroke-width="3"></circle>
+      <circle cx="10" cy="-12" r="8" fill="#0f2a5c" fill-opacity=".55" stroke="#ffd23f" stroke-width="3"></circle>
+      <circle cx="-12" cy="-14" r="2" fill="#fff" opacity=".8"></circle><circle cx="8" cy="-14" r="2" fill="#fff" opacity=".8"></circle>
+    </g>
+  </defs>
+
+  <rect width="640" height="480" fill="url(#wall)"></rect>
+
+  <g>
+    <rect x="20" y="40" width="130" height="150" rx="6" fill="url(#win)"></rect>
+    <rect x="175" y="40" width="130" height="150" rx="6" fill="url(#win)"></rect>
+    <rect x="330" y="40" width="130" height="150" rx="6" fill="url(#win)"></rect>
+    <rect x="485" y="40" width="130" height="150" rx="6" fill="url(#win)"></rect>
+    <rect x="0" y="34" width="640" height="8" fill="#22378f"></rect>
+    <rect x="0" y="188" width="640" height="8" fill="#22378f"></rect>
+    <path d="M40 60l40 0-60 110z M195 60l40 0-60 110z M350 60l40 0-60 110z M505 60l40 0-60 110z" fill="#fff" opacity=".35"></path>
+  </g>
+
+  <path d="M0 70 Q320 130 640 70" fill="none" stroke="#22378f" stroke-width="2"></path>
+  <g>
+    <path d="M30 76l18 2-11 18z" fill="#f6a21a"></path><path d="M80 84l18 2-11 18z" fill="#5ab946"></path><path d="M130 91l18 2-11 18z" fill="#12c2f2"></path>
+    <path d="M180 96l18 1-10 18z" fill="#ff6b6b"></path><path d="M230 99l18 1-10 18z" fill="#22378f"></path><path d="M280 100l18 0-9 18z" fill="#f6a21a"></path>
+    <path d="M330 100l18 0-9 18z" fill="#5ab946"></path><path d="M380 99l18-1-8 18z" fill="#12c2f2"></path><path d="M430 97l18-1-8 18z" fill="#ff6b6b"></path>
+    <path d="M480 92l18-2-7 18z" fill="#22378f"></path><path d="M530 86l18-2-7 18z" fill="#f6a21a"></path><path d="M580 78l18-2-7 18z" fill="#5ab946"></path>
+  </g>
+
+  <rect x="0" y="196" width="640" height="284" fill="#f3f8fb"></rect>
+
+  <path d="M60 230 L580 230 L640 440 L0 440 Z" fill="#ffffff"></path>
+  <path d="M72 238 L568 238 L622 430 L18 430 Z" fill="url(#water)"></path>
+  <rect x="72" y="238" width="496" height="7" fill="#22378f" opacity=".7"></rect>
+
+  <g fill="none" stroke="#bff0ff" stroke-width="3" stroke-linecap="round" opacity=".75">
+    <path d="M90 280 q20 -8 40 0 t40 0"></path><path d="M420 270 q20 -8 40 0 t40 0"></path><path d="M260 400 q20 -8 40 0 t40 0"></path>
+    <path d="M60 380 q20 -8 40 0 t40 0"></path><path d="M470 390 q20 -8 40 0 t40 0"></path><path d="M300 300 q15 -6 30 0 t30 0"></path>
+  </g>
+
+  <g>
+    <line x1="52" y1="318" x2="590" y2="318" stroke="#fff" stroke-width="2"></line>
+    <g fill="#ff5a5a"><circle cx="70" cy="318" r="6"></circle><circle cx="84" cy="318" r="6"></circle><circle cx="98" cy="318" r="6"></circle><circle cx="250" cy="318" r="6"></circle><circle cx="264" cy="318" r="6"></circle><circle cx="278" cy="318" r="6"></circle><circle cx="430" cy="318" r="6"></circle><circle cx="444" cy="318" r="6"></circle><circle cx="458" cy="318" r="6"></circle></g>
+    <g fill="#fff"><circle cx="130" cy="318" r="6"></circle><circle cx="144" cy="318" r="6"></circle><circle cx="158" cy="318" r="6"></circle><circle cx="310" cy="318" r="6"></circle><circle cx="324" cy="318" r="6"></circle><circle cx="338" cy="318" r="6"></circle><circle cx="490" cy="318" r="6"></circle><circle cx="504" cy="318" r="6"></circle><circle cx="518" cy="318" r="6"></circle></g>
+    <g fill="#22378f"><circle cx="190" cy="318" r="6"></circle><circle cx="204" cy="318" r="6"></circle><circle cx="218" cy="318" r="6"></circle><circle cx="370" cy="318" r="6"></circle><circle cx="384" cy="318" r="6"></circle><circle cx="398" cy="318" r="6"></circle><circle cx="550" cy="318" r="6"></circle><circle cx="564" cy="318" r="6"></circle><circle cx="578" cy="318" r="6"></circle></g>
+  </g>
+
+
+  <g transform="translate(170 282) scale(.75)">
+    <rect x="22" y="-4" width="56" height="16" rx="8" fill="#ff6b6b"></rect>
+    <ellipse cx="-8" cy="12" rx="34" ry="8" fill="#fff" opacity=".55"></ellipse>
+    <circle cx="0" cy="0" r="26" fill="url(#skinA)"></circle>
+    <path d="M-27 -2a27 27 0 0 1 54 0z" fill="#f6a21a"></path>
+    <use href="#goggles"></use>
+    <g transform="translate(0 6)"><use href="#eyes" transform="scale(.8)"></use></g>
+    <path d="M-8 15 q8 7 16 0" fill="none" stroke="#1d2a4a" stroke-width="2.5" stroke-linecap="round"></path>
+  </g>
+  <g transform="translate(470 280) scale(.75)">
+    <rect x="-78" y="-4" width="56" height="16" rx="8" fill="#f6a21a"></rect>
+    <ellipse cx="8" cy="12" rx="34" ry="8" fill="#fff" opacity=".55"></ellipse>
+    <circle cx="0" cy="0" r="26" fill="url(#skinA)"></circle>
+    <path d="M-27 -2a27 27 0 0 1 54 0z" fill="#9b6bff"></path>
+    <use href="#goggles"></use>
+    <g transform="translate(0 6)"><use href="#eyes" transform="scale(.8)"></use></g>
+    <path d="M-8 15 q8 7 16 0" fill="none" stroke="#1d2a4a" stroke-width="2.5" stroke-linecap="round"></path>
+  </g>
+
+
+  <g transform="translate(340 300)">
+    <rect x="-42" y="-30" width="84" height="80" rx="34" fill="#22378f"></rect>
+    <rect x="-20" y="-14" width="40" height="14" rx="3" fill="#fff"></rect>
+    <path d="M-16 -30 q16 26 32 0" fill="none" stroke="#f6a21a" stroke-width="3"></path>
+    <circle cx="0" cy="-4" r="6" fill="#f6a21a"></circle>
+
+    <path d="M-40 -18 q-30 -20 -34 -60" fill="none" stroke="#c98e63" stroke-width="16" stroke-linecap="round"></path>
+    <circle cx="-74" cy="-82" r="11" fill="#c98e63"></circle>
+    <circle cx="0" cy="-66" r="34" fill="url(#skinB)"></circle>
+    <path d="M-34 -70 a34 34 0 0 1 68 0 q-14 -12 -34 -10 q-20 -2 -34 10z" fill="#2b2b2b"></path>
+    <g transform="translate(0 -64)"><use href="#eyes"></use></g>
+    <path d="M-12 -48 q12 10 24 0" fill="none" stroke="#1d2a4a" stroke-width="3" stroke-linecap="round"></path>
+    <ellipse cx="0" cy="42" rx="70" ry="12" fill="#1596d2"></ellipse>
+    <path d="M-70 40 q18 -8 35 0 t35 0 t35 0 t35 0" fill="none" stroke="#bff0ff" stroke-width="3"></path>
+  </g>
+
+
+  <g transform="translate(130 372)">
+    <ellipse cx="-50" cy="16" rx="26" ry="9" fill="#fff" opacity=".8"></ellipse>
+    <circle cx="-62" cy="4" r="6" fill="#fff"></circle><circle cx="-44" cy="0" r="5" fill="#fff"></circle>
+    <rect x="18" y="-2" width="78" height="22" rx="11" fill="#f6a21a"></rect>
+    <path d="M-30 8 q30 -20 60 -6" stroke="#22378f" stroke-width="30" stroke-linecap="round" fill="none"></path>
+    <path d="M10 2 q20 -2 36 4" stroke="#ffd7b5" stroke-width="11" stroke-linecap="round" fill="none"></path>
+    <circle cx="4" cy="-20" r="32" fill="url(#skinA)"></circle>
+    <path d="M-29 -22a33 33 0 0 1 66 0z" fill="#ff6b6b"></path>
+    <g transform="translate(4 -16)"><use href="#goggles"></use></g>
+    <g transform="translate(4 -10) scale(.95)"><use href="#eyes"></use></g>
+    <circle cx="-14" cy="-4" r="5" fill="#ff9a9a" opacity=".7"></circle><circle cx="22" cy="-4" r="5" fill="#ff9a9a" opacity=".7"></circle>
+    <path d="M-6 0 q10 9 20 0" fill="none" stroke="#1d2a4a" stroke-width="3" stroke-linecap="round"></path>
+  </g>
+  <g transform="translate(470 380)">
+    <ellipse cx="54" cy="16" rx="26" ry="9" fill="#fff" opacity=".8"></ellipse>
+    <circle cx="66" cy="4" r="6" fill="#fff"></circle><circle cx="48" cy="0" r="5" fill="#fff"></circle>
+    <rect x="-96" y="-2" width="78" height="22" rx="11" fill="#5ab946"></rect>
+    <path d="M30 8 q-30 -20 -60 -6" stroke="#ff6b9a" stroke-width="30" stroke-linecap="round" fill="none"></path>
+    <path d="M-10 2 q-20 -2 -36 4" stroke="#c68e63" stroke-width="11" stroke-linecap="round" fill="none"></path>
+    <circle cx="-4" cy="-20" r="32" fill="url(#skinB)"></circle>
+    <path d="M-37 -22a33 33 0 0 1 66 0z" fill="#12c2f2"></path>
+    <g transform="translate(-4 -16)"><use href="#goggles"></use></g>
+    <g transform="translate(-4 -10) scale(.95)"><use href="#eyes"></use></g>
+    <path d="M-14 0 q10 9 20 0" fill="none" stroke="#1d2a4a" stroke-width="3" stroke-linecap="round"></path>
+  </g>
+
+  <g transform="translate(600 455)">
+    <circle r="22" fill="none" stroke="#ff7a3d" stroke-width="12"></circle>
+    <path d="M0 -28v12M0 16v12M-28 0h12M16 0h12" stroke="#fff" stroke-width="12"></path>
+  </g>
+</svg>

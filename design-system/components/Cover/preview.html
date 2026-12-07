@@ -1,0 +1,45 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); }
+  .cover svg { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; }
+  .b-navy { fill: var(--navy); }
+  .b-deep { fill: var(--navy-deep); }
+  .b-cyan { fill: var(--cyan); }
+  .b-green { fill: var(--green); }
+  .b-orange { fill: var(--orange); }
+  .tile { rx: var(--radius-scene); }
+  .tile-sm { rx: var(--radius); }
+  .pill { rx: 28px; }
+  .wave { fill: none; stroke-width: 6px; stroke-linecap: round; }
+  .wave-bg { stroke: var(--bg); }
+  .wave-green { stroke: var(--green); }
+  .text { position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 96px; line-height: .95; color: var(--navy-deep); }
+  .tag { margin: 12px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+</style></head>
+<body>
+<div class="cover">
+  <!--
+    blocks: navy 406×198 (radius-scene), cyan 176×222 (radius-scene), navy-deep 72×64 (radius), green pill 176×56, orange disc r36
+    arrangement: one tall navy slab bleeding off the top and right edges, a cyan slab bleeding off the bottom, small satellites between
+    pattern: literal motif, the wave — half-round arcs at radius-scene (22px), white then green, echoing the two waves under the logo's dolphin
+    scales: radius-scene 22, radius 14, radius-pill for the pill and disc; gaps space-6 (20) and space-7 (22); stroke 6px
+  -->
+  <svg viewBox="0 0 480 288" aria-hidden="true">
+    <rect class="b-navy tile" x="96" y="-22" width="406" height="198"/>
+    <rect class="b-cyan tile" x="0" y="88" width="176" height="222"/>
+    <rect class="b-deep tile-sm" x="0" y="0" width="72" height="64"/>
+    <rect class="b-green pill" x="198" y="198" width="176" height="56"/>
+    <circle class="b-orange" cx="430" cy="226" r="36"/>
+    <path class="wave wave-bg" d="M 132 104 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0"/>
+    <path class="wave wave-green" d="M 154 140 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0 a 22 22 0 0 1 44 0 a 22 22 0 0 0 44 0 a 22 22 0 0 1 44 0"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">Little<br>Dolphins</h1>
+    <p class="tag">Learn safely… splash happily — the Little Dolphins Swim Club design system.</p>
+  </div>
+</div>
+</body></html>

@@ -35,16 +35,16 @@ function PayAlert({ t, payError }) {
 }
 
 /* 1 · Season */
-export function SeasonStep({ b, t, setB }) {
+export function SeasonStep({ b, t, setB, prices }) {
   return (
     <>
       <StepHead title={t("s0Title")} sub={t("s0Sub")} eyebrow={t("eyebrow")} />
       <div className="season-grid">
-        {SEASONS.map(s => (
+        {SEASONS.filter(s => prices[s.id] != null).map(s => (
           <SeasonCard
             key={s.id}
             name={t.L(s.name)} dates={t.L(s.dates)} blurb={t.L(s.blurb)} tag={s.tag && t.L(s.tag)}
-            price={s.price} perChild={t("perChild")} image={IMG + s.image} lang={t.lang}
+            price={prices[s.id]} perChild={t("perChild")} image={IMG + s.image} lang={t.lang}
             selected={s.id === b.seasonId}
             onSelect={() => setB(p => (p.seasonId === s.id ? p : { ...p, seasonId: s.id, periodId: null, groupId: null }))}
           />
@@ -137,9 +137,9 @@ export function ChildrenStep({ b, t, setB, showErrors, payError }) {
 const Pair = ({ term, children }) => <dl><dt>{term}</dt><dd>{children}</dd></dl>;
 
 /* 4 · Discount */
-export function DiscountStep({ b, t }) {
+export function DiscountStep({ b, t, prices }) {
   const season = findSeason(b), period = findPeriod(b), shift = findShift(b), group = findGroup(b);
-  const pr = priceOf(b);
+  const pr = priceOf(b, prices);
   return (
     <>
       <StepHead title={t("s3Title")} sub={t("s3Sub")} />
@@ -176,9 +176,9 @@ export function DiscountStep({ b, t }) {
 }
 
 /* 5 · Pay */
-export function PayStep({ b, t, setB, showErrors, payMode, payError }) {
+export function PayStep({ b, t, setB, showErrors, payMode, payError, prices }) {
   const test = payMode === "test"; // Tap needs an email; the simulated payment does not
-  const pr = priceOf(b);
+  const pr = priceOf(b, prices);
   const setParent = patch => setB(p => ({ ...p, parent: { ...p.parent, ...patch } }));
   return (
     <>
@@ -243,11 +243,11 @@ export function PaymentCheck({ t, pending }) {
 export function ConfirmationStep({ b, t, confirmed, onCopy }) {
   const season = findSeason(b), period = findPeriod(b), shift = findShift(b), group = findGroup(b);
   return (
-    <div className="confirm">
+    <div className="confirm" aria-live="polite">
       <span className="sd-icon confirm-icon"><CheckIcon /></span>
       <div>
-        <h1 className="step-title">{t("doneTitle")}</h1>
-        {confirmed.phone && <p className="step-sub">{t("doneSub", { phone: confirmed.phone })}</p>}
+        <h1 className="step-title">{t(confirmed.refunded ? "refundedTitle" : "doneTitle")}</h1>
+        {confirmed.refunded ? <p className="step-sub">{t("refundedSub")}</p> : confirmed.phone && <p className="step-sub">{t("doneSub", { phone: confirmed.phone })}</p>}
       </div>
       <div className="booking-id-row">
         <div className="booking-id"><small>{t("bookingNo")}</small><span>{confirmed.id}</span></div>
@@ -259,7 +259,7 @@ export function ConfirmationStep({ b, t, confirmed, onCopy }) {
         <dt>{t("group")}</dt><dd>{t.L(group.name)}</dd>
         <dt>{t("children")}</dt><dd>{activeChildren(b).map((c, i) => c.name.trim() || t("child", { n: i + 1 })).join(t.lang === "ar" ? "، " : ", ")}</dd>
         {b.parent.name && <><dt>{t("parent")}</dt><dd>{b.parent.name.trim()}</dd></>}
-        <dt>{t("amountPaid")}</dt>
+        <dt>{t(confirmed.refunded ? "amountRefunded" : "amountPaid")}</dt>
         <dd><Money amount={confirmed.total} lang={t.lang} /> <DiscountBadge percent={confirmed.rate} label={t("off", { n: confirmed.rate })} /></dd>
       </dl>
     </div>

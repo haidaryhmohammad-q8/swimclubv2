@@ -1,7 +1,7 @@
-/* GET /api/payment?tap_id=chg_… — asks Tap whether a charge was really paid.
-   Coming back from Tap's page proves nothing by itself, so the confirmation always waits for this answer. */
-import { payMode, paymentResult, retrieveCharge } from "@/lib/tap";
-import { priceOf } from "@/lib/booking";
+/* GET /api/payment?tap_id=chg_… — the real state of a payment, for the page the parent sees.
+   Coming back from Tap's page proves nothing by itself, so this asks Tap, records the answer, and reports the booking. */
+import { payMode, retrieveCharge } from "@/lib/tap";
+import { applyCharge, findByCharge } from "@/lib/db";
 
 export async function GET(request) {
   if (payMode() !== "test") return Response.json({ error: "not_configured" }, { status: 503 });
@@ -10,16 +10,21 @@ export async function GET(request) {
   if (!/^chg_\w{1,80}$/.test(id)) return Response.json({ error: "invalid_id" }, { status: 400 });
 
   try {
-    const charge = await retrieveCharge(id);
-    const m = charge.metadata || {};
-    const booking = { seasonId: m.seasonId, periodId: m.periodId, shiftId: m.shiftId, groupId: m.groupId, count: Number(m.count) };
-    let result = paymentResult(charge.status);
-    const { total, rate } = priceOf(booking);
-    if (result === "paid" && (charge.currency !== "KWD" || Number(charge.amount) !== total)) {
-      console.error(`Charge ${id}: paid ${charge.amount} ${charge.currency}, expected ${total} KWD`);
-      result = "pending";
+    let b;
+    try {
+      b = await applyCharge(await retrieveCharge(id), "return", "customer");
+    } catch (e) {
+      // Tap is slow or down: the webhook may already have told us.
+      console.error("Tap check failed:", e.message);
+      b = await findByCharge(id);
     }
-    return Response.json({ result, bookingId: m.bookingId, booking, total, rate }, { headers: { "Cache-Control": "no-store" } });
+    if (!b) return Response.json({ error: "not_found" }, { status: 404 });
+    // No names or contact details: anyone with the link could read them.
+    return Response.json({
+      result: b.payment_status, bookingId: b.booking_no, topic: "booking:" + b.id,
+      booking: { seasonId: b.service_id, periodId: b.period_id, shiftId: b.shift_id, groupId: b.group_id, count: b.children.length },
+      total: Number(b.amount), rate: b.discount_rate
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     console.error("Payment check failed:", e.message);
     return Response.json({ error: "check_failed" }, { status: 502 });

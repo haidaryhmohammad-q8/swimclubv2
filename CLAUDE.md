@@ -5,9 +5,14 @@ Little Dolphins Swim Club booking site (children 3–12, Kuwait; Arabic-first RT
 ## App
 
 Next.js 16 (App Router, plain JavaScript). Run: `npm install` once, then `npm run dev` → http://localhost:3000.
-No database or login yet — seats are a stable demo hash (`lib/booking.js` `seatsFor`).
+No login yet — seats are a stable demo hash (`lib/booking.js` `seatsFor`).
 
-Payments: Tap (`lib/tap.js`, server only). With `TAP_SECRET_KEY=sk_test_…` in `.env.local` (never commit it, the repo is public) the pay step uses Tap's hosted page: `app/api/checkout` prices the booking and creates the charge, `app/api/payment` checks it on return. Without a test key the payment is simulated. Live keys are refused until there is a database and a webhook.
+Database: Supabase project `swimclubv2` (`rbkkislpscnzzabkblkm`, Mumbai, Pro plan). SQL in `supabase/migrations/`, cron edge function in `supabase/functions/expire-bookings/`. Tables: `services` (the real prices), `bookings`, `payment_events` (audit log, written only by a trigger), `tap_webhooks`. All closed to the public; only the server's secret key opens them (`lib/db.js`).
+
+Payments: Tap test mode (`lib/tap.js`, server only). Needs `TAP_SECRET_KEY=sk_test_…` and `SUPABASE_SECRET_KEY=sb_secret_…` in `.env.local` and on Vercel, plus `TAP_SECRET_KEY` in Supabase's Edge Function secrets. Never commit them, the repo is public. Without both keys the payment is simulated; live keys are refused.
+- `payment_status`: pending → paid | failed | expired (→ refunded). Only `apply_tap_status` and `expire_booking` in the database change it; paid beats failed/expired.
+- `api/checkout` (one `attemptKey` per attempt, so a double tap makes one charge), `api/webhook` (signature checked, repeats harmless), `api/payment` (asks Tap on return). The cron runs every 5 minutes and asks Tap before expiring a booking.
+- `lib/live.js`: the page listens for status changes and then re-reads from our server.
 
 Code: public GitHub repo https://github.com/haidaryhmohammad-q8/swimclubv2 (`main`).
 Live: https://swimclubv2.vercel.app — Vercel is connected to the repo, so every push to `main` deploys to production automatically (other branches get preview URLs).

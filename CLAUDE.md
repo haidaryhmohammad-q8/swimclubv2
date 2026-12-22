@@ -5,9 +5,11 @@ Little Dolphins Swim Club booking site (children 3–12, Kuwait; Arabic-first RT
 ## App
 
 Next.js 16 (App Router, plain JavaScript). Run: `npm install` once, then `npm run dev` → http://localhost:3000.
-No database, login or real payments yet — seats are a stable demo hash (`lib/booking.js` `seatsFor`) and payment is simulated.
+No database or login yet — seats are a stable demo hash (`lib/booking.js` `seatsFor`).
 
-Code: private GitHub repo https://github.com/haidaryhmohammad-q8/swimclubv2 (`main`).
+Payments: Tap (`lib/tap.js`, server only). With `TAP_SECRET_KEY=sk_test_…` in `.env.local` (never commit it, the repo is public) the pay step uses Tap's hosted page: `app/api/checkout` prices the booking and creates the charge, `app/api/payment` checks it on return. Without a test key the payment is simulated. Live keys are refused until there is a database and a webhook.
+
+Code: public GitHub repo https://github.com/haidaryhmohammad-q8/swimclubv2 (`main`).
 Live: https://swimclubv2.vercel.app — Vercel is connected to the repo, so every push to `main` deploys to production automatically (other branches get preview URLs).
 
 - `app/` — layout (loads design-system CSS, Arabic RTL by default) and the single page.

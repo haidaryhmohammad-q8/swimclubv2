@@ -2,7 +2,7 @@
 import { SEASONS, SHIFTS, GROUPS, PAY_METHODS } from "@/lib/data";
 import {
   ltr, findSeason, findPeriod, findShift, findGroup, activeChildren,
-  seatsFor, maxChildren, withCount, normalize, discountRate, priceOf, validName, validPhone
+  seatsFor, maxChildren, withCount, normalize, discountRate, priceOf, validName, validPhone, validEmail
 } from "@/lib/booking";
 import SeasonCard from "./SeasonCard";
 import { ChipGroup } from "./Chips";
@@ -21,6 +21,15 @@ function StepHead({ title, sub, eyebrow }) {
       {eyebrow && <p className="eyebrow script">{eyebrow}</p>}
       <h1 className="step-title">{title}</h1>
       {sub && <p className="step-sub">{sub}</p>}
+    </div>
+  );
+}
+
+function PayAlert({ t, payError }) {
+  return payError && (
+    <div className="alert alert-error" role="alert">
+      <span aria-hidden="true">⚠️</span>
+      <div><strong>{t(payError + "Title")}</strong>{t(payError + "Body")}</div>
     </div>
   );
 }
@@ -80,12 +89,13 @@ export function ScheduleStep({ b, t, setB }) {
 }
 
 /* 3 · Children */
-export function ChildrenStep({ b, t, setB, showErrors }) {
+export function ChildrenStep({ b, t, setB, showErrors, payError }) {
   const rate = discountRate(b.count);
   const setChild = (i, patch) => setB(p => ({ ...p, children: p.children.map((c, j) => (j === i ? { ...c, ...patch } : c)) }));
   return (
     <>
       <StepHead title={t("s2Title")} sub={t("s2Sub")} />
+      <PayAlert t={t} payError={payError} />
       <div className="children-top">
         <ChildStepper
           label={t("numChildren")} value={b.count} min={1} max={maxChildren(b)}
@@ -166,7 +176,8 @@ export function DiscountStep({ b, t }) {
 }
 
 /* 5 · Pay */
-export function PayStep({ b, t, setB, showErrors }) {
+export function PayStep({ b, t, setB, showErrors, payMode, payError }) {
+  const test = payMode === "test"; // Tap needs an email; the simulated payment does not
   const pr = priceOf(b);
   const setParent = patch => setB(p => ({ ...p, parent: { ...p.parent, ...patch } }));
   return (
@@ -176,9 +187,10 @@ export function PayStep({ b, t, setB, showErrors }) {
         <div><small>{t("totalToPay")}</small><strong><Money amount={pr.total} lang={t.lang} /></strong></div>
         <DiscountBadge percent={pr.rate} label={t("off", { n: pr.rate })} />
       </div>
+      <PayAlert t={t} payError={payError} />
       <div className="demo-banner">
         <span aria-hidden="true">🧪</span>
-        <div><strong>{t("demoTitle")}</strong>{t("demoBody")}</div>
+        <div><strong>{t(test ? "testTitle" : "demoTitle")}</strong>{t(test ? "testBody" : "demoBody")}</div>
       </div>
       <div className="form-grid">
         <TextField
@@ -192,6 +204,14 @@ export function PayStep({ b, t, setB, showErrors }) {
           error={showErrors && !validPhone(b.parent.phone) ? t("errPhone") : null}
           onChange={v => setParent({ phone: v.replace(/\D/g, "").slice(0, 8) })}
         />
+        {test && (
+          <TextField
+            id="parent-email" label={t("email")} value={b.parent.email} dir="ltr"
+            type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" maxLength={100}
+            error={showErrors && !validEmail(b.parent.email) ? t("errEmail") : null}
+            onChange={v => setParent({ email: v })}
+          />
+        )}
       </div>
       <div>
         <span className="field-label" id="pm-label">{t("payMethod")}</span>
@@ -209,6 +229,16 @@ export function PayStep({ b, t, setB, showErrors }) {
   );
 }
 
+/* Back from Tap: waiting for, or unable to get, the real payment status */
+export function PaymentCheck({ t, pending }) {
+  return (
+    <div className="confirm" role="status">
+      <h1 className="step-title">{t(pending ? "pendingTitle" : "checkingTitle")}</h1>
+      <p className="step-sub">{t(pending ? "pendingBody" : "checkingBody")}</p>
+    </div>
+  );
+}
+
 /* 6 · Confirmation */
 export function ConfirmationStep({ b, t, confirmed, onCopy }) {
   const season = findSeason(b), period = findPeriod(b), shift = findShift(b), group = findGroup(b);
@@ -217,7 +247,7 @@ export function ConfirmationStep({ b, t, confirmed, onCopy }) {
       <span className="sd-icon confirm-icon"><CheckIcon /></span>
       <div>
         <h1 className="step-title">{t("doneTitle")}</h1>
-        <p className="step-sub">{t("doneSub", { phone: confirmed.phone })}</p>
+        {confirmed.phone && <p className="step-sub">{t("doneSub", { phone: confirmed.phone })}</p>}
       </div>
       <div className="booking-id-row">
         <div className="booking-id"><small>{t("bookingNo")}</small><span>{confirmed.id}</span></div>
@@ -227,8 +257,8 @@ export function ConfirmationStep({ b, t, confirmed, onCopy }) {
         <dt>{t("season")}</dt><dd>{t.L(season.name)}</dd>
         <dt>{t("when")}</dt><dd>{t.L(period.name)} · <span className="num" dir="ltr">{shift.time}</span></dd>
         <dt>{t("group")}</dt><dd>{t.L(group.name)}</dd>
-        <dt>{t("children")}</dt><dd>{activeChildren(b).map(c => c.name.trim()).join(t.lang === "ar" ? "، " : ", ")}</dd>
-        <dt>{t("parent")}</dt><dd>{b.parent.name.trim()}</dd>
+        <dt>{t("children")}</dt><dd>{activeChildren(b).map((c, i) => c.name.trim() || t("child", { n: i + 1 })).join(t.lang === "ar" ? "، " : ", ")}</dd>
+        {b.parent.name && <><dt>{t("parent")}</dt><dd>{b.parent.name.trim()}</dd></>}
         <dt>{t("amountPaid")}</dt>
         <dd><Money amount={confirmed.total} lang={t.lang} /> <DiscountBadge percent={confirmed.rate} label={t("off", { n: confirmed.rate })} /></dd>
       </dl>

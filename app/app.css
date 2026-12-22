@@ -77,7 +77,6 @@ button, input, select { font-family: inherit; }
 .phone-group { direction: ltr; }
 .phone-group:has(input[aria-invalid="true"]) { border-color: var(--danger); background: var(--danger-soft); }
 .cc-btn { cursor: default; }
-.pay-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pay-method { min-height: var(--tap-target); }
 
 /* PayButton */

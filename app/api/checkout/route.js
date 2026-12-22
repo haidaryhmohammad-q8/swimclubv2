@@ -3,8 +3,8 @@
 import { createCharge, payMode } from "@/lib/tap";
 import { emptyBooking, findGroup, findPeriod, findShift, maxChildren, priceOf, seatsFor, validEmail, validName, validPhone } from "@/lib/booking";
 
-/* Apple Pay shows up on Tap's all-methods page, once Tap has enabled it for the account. */
-const SOURCES = { knet: "src_kw.knet", card: "src_card", apple: "src_all" };
+/* "tap" opens Tap's page with every method the account has. Apple Pay shows up there too, once Tap has enabled it for the account. */
+const SOURCES = { tap: "src_all", knet: "src_kw.knet", card: "src_card", apple: "src_all" };
 
 const text = v => (typeof v === "string" ? v.trim().slice(0, 100) : "");
 
